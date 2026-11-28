@@ -1,0 +1,25 @@
+# Allowlist: ignore everything at the top level, then re-include what belongs in the repo.
+# Firmware images, decrypted files, builds and previews with stock artwork live in local/
+# and are never committed.
+/*
+!/.gitignore
+!/README.md
+!/README.it.md
+!/LICENSE
+!/docs/
+!/patches/
+!/tools/
+
+__pycache__/
+*.pyc
+
+# Never commit a firmware image, wherever it ends up
+*.HEX
+*.hex
+*.fw
+*.FW
+*.ap
+*.bin
+*.bps
+# ...except the release patches, which hold only the changes and apply to the stock HEX
+!/patches/*.bps
