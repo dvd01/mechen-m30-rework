@@ -64,6 +64,7 @@ KEY_APPS="browser music mainmenu playlist setting"
 
 ROOT=$(cd "$(dirname "$0")" && pwd); T=$ROOT/tools
 STOCK=$(realpath "$1"); OUT=$(realpath -m "${2:-build}"); W=$OUT/work
+[ -z "$THEME" ] || THEME=$(realpath -m "$THEME")   # the build cds into $W before using it
 CROSS=${CROSS:-mips64-linux-gnu-}; ATJ=${ATJBOOTTOOL:-atjboottool}; QEMU=${QEMU:-qemu-mipsel-static}
 PY=${PYTHON:-python3}
 STOCK_SHA=6c7e27c8c90c4942664d66a0d6c9f9e48f8d3bc7d2d24223568255e233551258
@@ -327,7 +328,7 @@ if [ $LIBRARY = 1 ]; then
   case " $PATCHED " in *" mainmenu.ap "*) ;; *) PATCHED="$PATCHED mainmenu.ap" ;; esac
 fi
 
-if [ -n "$THEME" ]; then
+if [ -n "$THEME" ] && [ ! -f "$THEME/layout.json" ]; then
   [ -d "$THEME" ] || { echo "$THEME is not a theme directory"; exit 1; }
   echo "== theme: $THEME"
   # repaint only the bitmaps the theme names; a repaint keeps the file exactly the size
@@ -399,6 +400,16 @@ if [ "$COVERFLOW" = 1 ]; then
   blob flow_auto "$T/coverflow/auto.c" 0x71752510 "-DFLOW_CACHE_ENTRY=(0x$(sym flow_cache.elf flow_cache)|1u)" "-DFLOW_DRAW_ENTRY=(0x$(sym flow_draw.elf flow_render)|1u)" "-DFLOW_QUEUE_ENTRY=(0x$(sym flow_queue.elf flow_tracks)|1u)" "-DFLOW_NATIVE_QUEUE_ENTRY=(0x$(sym flow_queue.elf flow_native_tracks)|1u)" "-DFLOW_LIBRARY_ENTRY=(0x$(sym flow_library.elf flow_library_window)|1u)" "-DFLOW_M3U_ENTRY=(0x$(sym flow_m3u.elf flow_m3u_track)|1u)" "-DFLOW_TILE_ENTRY=(0x$(sym flow_tile.elf flow_tile_encode)|1u)" "-DFLOW_NATIVE_PREPARE_ENTRY=(0x$(sym flow_native.elf native_prepare)|1u)" "-DFLOW_NATIVE_FINISH_ENTRY=(0x$(sym flow_native.elf native_finish)|1u)" -DFLOW_METADATA_ENTRY=0x401d51b9 -DFLOW_DECODE_ENTRY=0x480546e9
   blob flow_device "$T/coverflow/device.c" 0x40594f90 "-DFLOW_LIVE_DECODE=${FLOW_LIVE_DECODE:-0}" "-DFLOW_NATIVE_ENTRY=(0x$(sym flow_native.elf native_cover)|1u)" "-DFLOW_QUEUE_ENTRY=(0x$(sym flow_queue.elf flow_tracks)|1u)" "-DFLOW_CACHE_ENTRY=(0x$(sym flow_cache.elf flow_cache)|1u)" "-DFLOW_DRAW_ENTRY=(0x$(sym flow_draw.elf flow_render)|1u)" "-DFLOW_AUTO_ENTRY=(0x$(sym flow_auto.elf flow_auto_paint)|1u)"
   "$PY" -I "$T/coverflow/patch.py" "$(sym flow_device.elf coverflow_refresh)" "$(sym flow_device.elf coverflow_bypass)" "$(sym flow_device.elf coverflow_text)" "$(sym flow_native.elf flow_scene_ui)" "$(sym flow_native.elf flow_metadata)"
+fi
+if [ -n "$THEME" ] && [ -f "$THEME/layout.json" ]; then
+  # a full theme: bitmaps, their unlisted twins, text boxes, strings and checked code
+  # constants, applied on top of every code patch above (tools/theme/layout.py)
+  echo "== theme (full, after the code patches): $THEME"
+  LAYOUT_OUT=$("$PY" -I "$T/theme/layout.py" "$F" "$W" "$(realpath "$THEME")")
+  echo "$LAYOUT_OUT" | sed 's/^/   /'
+  for f in $(echo "$LAYOUT_OUT" | sed -n 's/^changed: //p'); do
+    case " $PATCHED " in *" $f "*) ;; *) PATCHED="$PATCHED $f" ;; esac
+  done
 fi
 echo "== repack"
 "$PY" -I "$T/repack_fw.py" "$STOCK" "$W/stock/dec.bin" "$OUT/MECHEN_M30.HEX" \
