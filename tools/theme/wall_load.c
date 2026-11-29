@@ -62,13 +62,19 @@ void load_wall(u32 ctx,const char *id)
  * by tools/theme/sdtheme.py select). Such a file is deleted and created again
  * at 512 bytes. The delete comes first because a create on an existing name
  * adds a second exFAT entry; it uses the long name (exFAT) and the 8.3 name
- * (FAT32), like the MUSIC.TMP delete in tools/library/index.c. */
+ * (FAT32), like the MUSIC.TMP delete in tools/library/index.c.
+ *
+ * The player creates names in upper case. Its exFAT driver stores the name
+ * hash of the name as given, without the up-case step the format requires,
+ * so a lower-case name it creates fails chkdsk (as MUSIC.LIB and the other
+ * stock files never do). Lookups ignore case, so "settings.cfg" still finds
+ * SETTINGS.CFG; both were checked on the player. */
 int save(u32 ctx,unsigned char *buf,unsigned size,int existing)
 {
     const char *filename="settings.cfg";
     if (!settings_folder(ctx)) {
         if (!FS(ctx,':',0,0,0)) return 0;
-        wall_op(ctx,"m30",4,0);
+        wall_op(ctx,"M30",4,0);
         if (!settings_folder(ctx)) return 0;
     }
     u32 h=0;
@@ -86,7 +92,7 @@ int save(u32 ctx,unsigned char *buf,unsigned size,int existing)
             existing=0;
         }
     }
-    if (!h) h=wall_op(ctx,filename,6,512);
+    if (!h) h=wall_op(ctx,"SETTINGS.CFG",6,512);
     if (!h) return 0;
     if (existing) FS(ctx,0,0,h,11);
     for (unsigned i=size;i<512;i++) buf[i]=' ';

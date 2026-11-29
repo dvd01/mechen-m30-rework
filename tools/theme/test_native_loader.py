@@ -143,9 +143,14 @@ with tempfile.TemporaryDirectory() as temp:
     shared.unlink()
     config.unlink(missing_ok=True)
     shared.parent.rmdir()
-    edge=dict(os.environ,NO_SEEK='1',CLOSE_ZERO='1',SELECTED_CD='1')
+    created=card/'created.log'
+    edge=dict(os.environ,NO_SEEK='1',CLOSE_ZERO='1',SELECTED_CD='1',CREATE_LOG=str(created))
     subprocess.check_output([restore],cwd=card,env=edge)
     assert shared.read_bytes().startswith(b'theme=stock\n') and shared.stat().st_size==512
+    # The player's exFAT driver hashes names without up-casing them: names it
+    # creates are upper case, so the stored name hash stays valid.
+    assert created.read_text().split()==['M30','SETTINGS.CFG']
+    created.unlink()
     subprocess.check_call([exe],cwd=card,env=dict(edge,SHUFFLE='on'))
     assert b'shuffle=on\n' in shared.read_bytes()
     print('PASS: fresh-card creation and verified config writes')
@@ -153,13 +158,16 @@ with tempfile.TemporaryDirectory() as temp:
     # The player's kernel cannot grow a file past its created size. A shorter
     # settings.cfg (written by hand, or by sdtheme.py select) must be replaced
     # by a 512-byte file instead of failing every later save.
-    nogrow=dict(os.environ,KERNEL_NO_GROW='1')
+    nogrow=dict(os.environ,KERNEL_NO_GROW='1',CREATE_LOG=str(created))
     for raw in (b'theme=red\n', b'\xef\xbb\xbftheme=red\r\nshuffle=off\r\n'):
         shared.write_bytes(raw)
         subprocess.check_call([exe],cwd=card,env=dict(nogrow,SHUFFLE='on'))
         data=shared.read_bytes()
         assert len(data)==512 and b'shuffle=on' in data and b'theme=red' in data
         assert [p.name for p in shared.parent.iterdir()]==['settings.cfg']
+        assert created.read_text().split()==['SETTINGS.CFG']
+        created.unlink()
     subprocess.check_call([exe],cwd=card,env=dict(nogrow,SHUFFLE='off'))
     assert b'shuffle=off' in shared.read_bytes() and shared.stat().st_size==512
+    assert not created.exists()   # a 512-byte file is rewritten in place
     print('PASS: short settings.cfg replaced by a 512-byte file when the kernel cannot grow files')

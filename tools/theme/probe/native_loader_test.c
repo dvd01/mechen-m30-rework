@@ -36,6 +36,16 @@ static u32 FS_OP(u32 ctx,u32 a,u32 b,u32 handle,u32 op)
         size_t i;
         for(i=0;s[i] && i<63;i++) path[i]=(char)s[i];
         path[i]=0;
+        /* CREATE_LOG records the names the firmware creates, as given. The
+         * card lookups ignore case, so host names are kept in lower case. */
+        const char *log=getenv("CREATE_LOG");
+        if (log && (op==4 || op==6)) {
+            FILE *f=fopen(log,"a");
+            if (!f) abort();
+            fprintf(f,"%s\n",path);
+            fclose(f);
+        }
+        for (i=0;path[i];i++) if (path[i]>='A' && path[i]<='Z') path[i]+='a'-'A';
     }
     static DIR *dir;
     static struct dirent *entry;
