@@ -46,14 +46,15 @@ def main():
             ct.memmove(destination, bytes(data[sector * 512:(sector + 1) * 512]), 512)
             return 1
 
-        locations = (Location * 5)()
-        positions = (ct.c_uint16 * 5)(2, 1, 3, 2, 0)
+        # FLOW_SLOTS is 3 (previous, current, next) since f99a436.
+        locations = (Location * 3)()
+        positions = (ct.c_uint16 * 3)(2, 1, 3)
         # Begin at the last entry in a sector and leave a hole at the start of
-        # the next one. Verify repeat requests, a missing rank, and queue end.
+        # the next one. Verify the hole, a rank past the queue end, and the end.
         start = album_index * 512 + 255 * 2
         struct.pack_into("<4H", data, start, 9, 0xffff, 14, 11)
-        assert resolve(read, None, sectors, album_index, 255, 258, positions, locations) == 0b01011
-        for slot, record_id in ((0, 14), (1, 9), (3, 14)):
+        assert resolve(read, None, sectors, album_index, 255, 258, positions, locations) == 0b011
+        for slot, record_id in ((0, 14), (1, 9)):
             record = data[512 + record_id * 256:512 + (record_id + 1) * 256]
             assert bytes(locations[slot].directory) == record[0xa9:0xf4]
             assert bytes(locations[slot].cursor) == record[0xf4:0xfc]
@@ -63,7 +64,7 @@ def main():
 
         # Runtime sentinel bounds are relative to the index sector, not file start.
         assert resolve(read, None, sectors, album_index, 255, 0xffff,
-                       positions, locations) == 0b01111
+                       positions, locations) == 0b111
 
         # A truncated library must never read beyond its final sector.
         reads.clear()
