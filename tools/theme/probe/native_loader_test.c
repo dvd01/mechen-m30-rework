@@ -29,7 +29,8 @@ static u32 FS_OP(u32 ctx,u32 a,u32 b,u32 handle,u32 op)
 {
     (void)ctx;
     char path[64];
-    if (op==5 || op==6 || op==4 || (op==0 && a=='/' && b)) {
+    static long created_size=-1;   /* KERNEL_NO_GROW: an open file keeps its size */
+    if (op==5 || op==6 || op==4 || op==8 || (op==0 && a=='/' && b)) {
         const u16 *s=(const u16 *)(op?a:b);
         if (*s++!=0xfeff) abort();
         size_t i;
@@ -61,13 +62,20 @@ static u32 FS_OP(u32 ctx,u32 a,u32 b,u32 handle,u32 op)
         if (getenv("SELECTED_CD") && strcmp(path,"m30")==0) return 0;
         return chdir(path)==0;
     case 4: return mkdir(path,0777)==0;
-    case 6: if(file) abort(); file=fopen(path,"wbx"); return file!=NULL;
-    case 5: if(file) abort(); file=fopen(path,b==2?"r+b":"rb"); return file!=NULL;
+    case 8: if (b!=1 || handle) abort(); if (file) abort(); return unlink(path)==0;
+    case 6: if(file) abort(); file=fopen(path,"wbx"); created_size=b; return file!=NULL;
+    case 5: if(file) abort(); file=fopen(path,b==2?"r+b":"rb");
+            if (file) { fseek(file,0,SEEK_END); created_size=ftell(file); rewind(file); }
+            return file!=NULL;
     case 7: if(!file || a!=1) abort(); fclose(file); file=NULL; return getenv("CLOSE_ZERO")?0:1;
     case 9: if(!file || b!=1) abort(); fseek(file,0,SEEK_END);
             *(u32 *)a=ftell(file); rewind(file); return 1;
     case 11: if (getenv("NO_SEEK")) return 0; return fseek(file,a,b)==0;
-    case 14: return fwrite((void *)a,1,b,file)==b;
+    case 14:
+        /* The player's kernel cannot grow a file past the size it was created
+         * with (docs/library-builder.md); KERNEL_NO_GROW models that. */
+        if (getenv("KERNEL_NO_GROW") && ftell(file)+(long)b>created_size) return 0;
+        return fwrite((void *)a,1,b,file)==b;
     case 13: if (!file || handle!=1 || b%512) abort();
              return fread((void *)a,1,b,file)>0;
     default: abort();

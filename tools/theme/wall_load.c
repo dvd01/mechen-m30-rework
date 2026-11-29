@@ -55,7 +55,14 @@ void load_wall(u32 ctx,const char *id)
 
 /* Freshly created files are already at offset zero. Use the create/write/
  * close sequence from the record and bookmark applications. Reopen with a
- * new handle and verify the actual file contents before reporting success. */
+ * new handle and verify the actual file contents before reporting success.
+ *
+ * The kernel cannot grow a file past the size it was created with, so the
+ * one-sector rewrite fails on a shorter settings.cfg (one written by hand or
+ * by tools/theme/sdtheme.py select). Such a file is deleted and created again
+ * at 512 bytes. The delete comes first because a create on an existing name
+ * adds a second exFAT entry; it uses the long name (exFAT) and the 8.3 name
+ * (FAT32), like the MUSIC.TMP delete in tools/library/index.c. */
 int save(u32 ctx,unsigned char *buf,unsigned size,int existing)
 {
     const char *filename="settings.cfg";
@@ -64,7 +71,22 @@ int save(u32 ctx,unsigned char *buf,unsigned size,int existing)
         wall_op(ctx,"m30",4,0);
         if (!settings_folder(ctx)) return 0;
     }
-    u32 h=wall_op(ctx,filename,existing?5:6,existing?2:512);
+    u32 h=0;
+    if (existing) {
+        u32 length=0;
+        h=wall_op(ctx,filename,5,2);
+        if (!h) return 0;
+        FS(ctx,(u32)&length,h,0,9);
+        if (length!=512) {
+            FS(ctx,h,0,0,7);
+            wall_op(ctx,filename,8,1);
+            wall_op(ctx,"SETTINGSCFG",8,1);
+            if (!settings_folder(ctx)) return 0;
+            h=0;
+            existing=0;
+        }
+    }
+    if (!h) h=wall_op(ctx,filename,6,512);
     if (!h) return 0;
     if (existing) FS(ctx,0,0,h,11);
     for (unsigned i=size;i<512;i++) buf[i]=' ';

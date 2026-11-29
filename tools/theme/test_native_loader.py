@@ -149,3 +149,17 @@ with tempfile.TemporaryDirectory() as temp:
     subprocess.check_call([exe],cwd=card,env=dict(edge,SHUFFLE='on'))
     assert b'shuffle=on\n' in shared.read_bytes()
     print('PASS: fresh-card creation and verified config writes')
+
+    # The player's kernel cannot grow a file past its created size. A shorter
+    # settings.cfg (written by hand, or by sdtheme.py select) must be replaced
+    # by a 512-byte file instead of failing every later save.
+    nogrow=dict(os.environ,KERNEL_NO_GROW='1')
+    for raw in (b'theme=red\n', b'\xef\xbb\xbftheme=red\r\nshuffle=off\r\n'):
+        shared.write_bytes(raw)
+        subprocess.check_call([exe],cwd=card,env=dict(nogrow,SHUFFLE='on'))
+        data=shared.read_bytes()
+        assert len(data)==512 and b'shuffle=on' in data and b'theme=red' in data
+        assert [p.name for p in shared.parent.iterdir()]==['settings.cfg']
+    subprocess.check_call([exe],cwd=card,env=dict(nogrow,SHUFFLE='off'))
+    assert b'shuffle=off' in shared.read_bytes() and shared.stat().st_size==512
+    print('PASS: short settings.cfg replaced by a 512-byte file when the kernel cannot grow files')
