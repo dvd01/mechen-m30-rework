@@ -12,6 +12,15 @@ Del firmware cambiano grafica, alcune posizioni e pochi colori disegnati dal cod
 
 > **Attenzione:** firmware non ufficiale, ottenuto per reverse engineering. Un'installazione fallita può lasciare il lettore non avviabile: leggi [Recupero](#recupero) prima di installare. Lo usi a tuo rischio.
 
+## Branch
+
+Questo branch, `m30-rework`, è la linea stabile **0.1.0**: il tema sopra la release 0.1.0 di entropiee12, e resta così com'è. Lo sviluppo continua su altri due branch:
+
+- [`main`](https://github.com/dvd01/mechen-m30-rework/tree/main): una copia del `main` di entropiee12, tenuta allineata alla loro repo;
+- [`develop`](https://github.com/dvd01/mechen-m30-rework/tree/develop): il loro `main` con tutti i loro file, più questo tema e alcune modifiche generali da proporre a loro come pull request. Le build che ne escono vengono pubblicate come pre-release. I dettagli sono in [docs/m30-rework.md](https://github.com/dvd01/mechen-m30-rework/blob/develop/docs/m30-rework.md) su quel branch, in inglese.
+
+Per l'uso di tutti i giorni la versione da installare è la release 0.1.0.
+
 ## Stato
 
 | Schermata | Stato |

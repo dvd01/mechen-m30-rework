@@ -12,6 +12,15 @@ The firmware gets new artwork, layout tweaks and a few recolored code-drawn fill
 
 > **Warning:** unofficial firmware made by reverse engineering. A failed install can leave the player unable to boot: read [Recovery](#recovery) before installing. Use it at your own risk.
 
+## Branches
+
+This branch, `m30-rework`, is the stable **0.1.0** line: the theme on top of entropiee12's 0.1.0 release. It stays as it is. Development continues on two more branches:
+
+- [`main`](https://github.com/dvd01/mechen-m30-rework/tree/main): a copy of entropiee12's `main`, kept in sync with their repository;
+- [`develop`](https://github.com/dvd01/mechen-m30-rework/tree/develop): their `main` with every file kept, plus this theme and a few general changes meant to go back to them as pull requests. Builds from it are published as pre-releases. See [docs/m30-rework.md](https://github.com/dvd01/mechen-m30-rework/blob/develop/docs/m30-rework.md) on that branch.
+
+For daily use, the 0.1.0 release is the one to install.
+
 ## Status
 
 | Screen | Status |
