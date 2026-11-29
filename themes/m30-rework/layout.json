@@ -1,0 +1,371 @@
+{
+ "mainmenu": {
+  "text": {
+   "0": {
+    "box": [
+     80,
+     3,
+     160,
+     24
+    ],
+    "backdrop_at": [
+     80,
+     3
+    ]
+   },
+   "2": {
+    "box": [
+     80,
+     3,
+     160,
+     24
+    ],
+    "backdrop_at": [
+     80,
+     3
+    ]
+   },
+   "4": {
+    "box": [
+     80,
+     3,
+     160,
+     24
+    ],
+    "backdrop_at": [
+     80,
+     3
+    ]
+   },
+   "6": {
+    "box": [
+     80,
+     3,
+     160,
+     24
+    ],
+    "backdrop_at": [
+     80,
+     3
+    ]
+   },
+   "8": {
+    "box": [
+     80,
+     3,
+     160,
+     24
+    ],
+    "backdrop_at": [
+     80,
+     3
+    ]
+   },
+   "10": {
+    "box": [
+     80,
+     3,
+     160,
+     24
+    ],
+    "backdrop_at": [
+     80,
+     3
+    ]
+   },
+   "12": {
+    "box": [
+     80,
+     3,
+     160,
+     24
+    ],
+    "backdrop_at": [
+     80,
+     3
+    ]
+   },
+   "13": {
+    "box": [
+     80,
+     3,
+     160,
+     24
+    ],
+    "backdrop_at": [
+     80,
+     3
+    ]
+   },
+   "15": {
+    "box": [
+     80,
+     3,
+     160,
+     24
+    ],
+    "backdrop_at": [
+     80,
+     3
+    ]
+   }
+  }
+ },
+ "common": {
+  "listbox": {
+   "1": {
+    "text_x": 14
+   },
+   "2": {
+    "text_x": 14
+   },
+   "4": {
+    "text_x": 14
+   },
+   "5": {
+    "text_x": 14
+   },
+   "6": {
+    "text_x": 14
+   }
+  },
+  "text": {
+   "6": {
+    "box": [
+     142,
+     115,
+     36,
+     20
+    ],
+    "backdrop_at": [
+     142,
+     115
+    ]
+   }
+  }
+ },
+ "music": {
+  "text": {
+   "2": {
+    "ink": 50712
+   },
+   "3": {
+    "ink": 50712
+   },
+   "4": {
+    "ink": 50712
+   },
+   "5": {
+    "ink": 50712
+   },
+   "6": {
+    "back": 8484
+   },
+   "7": {
+    "back": 6339
+   }
+  }
+ },
+ "binpatch": {
+  "music.ap": [
+   {
+    "offset": "0x3646",
+    "expect": "e7f1076a",
+    "replace": "c3f0036a",
+    "why": "panel (0,28,320,151) 0x39E7 -> 0x18C3"
+   },
+   {
+    "offset": "0xea78",
+    "expect": "e7f1076a",
+    "replace": "c3f0036a",
+    "why": "cover box 0x39E7 -> 0x18C3"
+   },
+   {
+    "offset": "0x2f36",
+    "expect": "8af20a6a",
+    "replace": "24f1046a",
+    "why": "lyrics box 0x528A -> 0x2124"
+   },
+   {
+    "offset": "0x32724",
+    "expect": "baf2026b",
+    "replace": "85f60f6b",
+    "why": "volume arc filled 0xD2A2 -> accent"
+   },
+   {
+    "offset": "0x32774",
+    "expect": "baf2026b",
+    "replace": "85f60f6b",
+    "why": "volume arc filled 0xD2A2 -> accent"
+   },
+   {
+    "offset": "0x3278e",
+    "expect": "69f2096b",
+    "replace": "e7f1076b",
+    "why": "volume arc empty 0x4A69 -> track"
+   }
+  ],
+  "browser.ap": [
+   {
+    "offset": "0x1de24",
+    "expect": "baf2026b",
+    "replace": "85f60f6b",
+    "why": "volume arc filled 0xD2A2 -> accent"
+   },
+   {
+    "offset": "0x1de74",
+    "expect": "baf2026b",
+    "replace": "85f60f6b",
+    "why": "volume arc filled 0xD2A2 -> accent"
+   },
+   {
+    "offset": "0x1de8e",
+    "expect": "69f2096b",
+    "replace": "e7f1076b",
+    "why": "volume arc empty 0x4A69 -> track"
+   }
+  ],
+  "config.ap": [
+   {
+    "offset": "0x15f24",
+    "expect": "baf2026b",
+    "replace": "85f60f6b",
+    "why": "volume arc filled 0xD2A2 -> accent"
+   },
+   {
+    "offset": "0x15f74",
+    "expect": "baf2026b",
+    "replace": "85f60f6b",
+    "why": "volume arc filled 0xD2A2 -> accent"
+   },
+   {
+    "offset": "0x15f8e",
+    "expect": "69f2096b",
+    "replace": "e7f1076b",
+    "why": "volume arc empty 0x4A69 -> track"
+   }
+  ],
+  "mainmenu.ap": [
+   {
+    "offset": "0x1fc24",
+    "expect": "baf2026b",
+    "replace": "85f60f6b",
+    "why": "volume arc filled 0xD2A2 -> accent"
+   },
+   {
+    "offset": "0x1fc74",
+    "expect": "baf2026b",
+    "replace": "85f60f6b",
+    "why": "volume arc filled 0xD2A2 -> accent"
+   },
+   {
+    "offset": "0x1fc8e",
+    "expect": "69f2096b",
+    "replace": "e7f1076b",
+    "why": "volume arc empty 0x4A69 -> track"
+   }
+  ],
+  "playlist.ap": [
+   {
+    "offset": "0x1c524",
+    "expect": "baf2026b",
+    "replace": "85f60f6b",
+    "why": "volume arc filled 0xD2A2 -> accent"
+   },
+   {
+    "offset": "0x1c574",
+    "expect": "baf2026b",
+    "replace": "85f60f6b",
+    "why": "volume arc filled 0xD2A2 -> accent"
+   },
+   {
+    "offset": "0x1c58e",
+    "expect": "69f2096b",
+    "replace": "e7f1076b",
+    "why": "volume arc empty 0x4A69 -> track"
+   }
+  ],
+  "setting.ap": [
+   {
+    "offset": "0x14824",
+    "expect": "baf2026b",
+    "replace": "85f60f6b",
+    "why": "volume arc filled 0xD2A2 -> accent"
+   },
+   {
+    "offset": "0x14874",
+    "expect": "baf2026b",
+    "replace": "85f60f6b",
+    "why": "volume arc filled 0xD2A2 -> accent"
+   },
+   {
+    "offset": "0x1488e",
+    "expect": "69f2096b",
+    "replace": "e7f1076b",
+    "why": "volume arc empty 0x4A69 -> track"
+   }
+  ],
+  "upgrade.ap": [
+   {
+    "offset": "0xaf24",
+    "expect": "baf2026b",
+    "replace": "85f60f6b",
+    "why": "volume arc filled 0xD2A2 -> accent"
+   },
+   {
+    "offset": "0xaf74",
+    "expect": "baf2026b",
+    "replace": "85f60f6b",
+    "why": "volume arc filled 0xD2A2 -> accent"
+   },
+   {
+    "offset": "0xaf8e",
+    "expect": "69f2096b",
+    "replace": "e7f1076b",
+    "why": "volume arc empty 0x4A69 -> track"
+   }
+  ]
+ },
+ "playlist": {
+  "text": {
+   "1": {
+    "box": [
+     28,
+     96,
+     150,
+     16
+    ],
+    "backdrop_at": [
+     28,
+     96
+    ]
+   },
+   "0": {
+    "box": [
+     196,
+     96,
+     100,
+     24
+    ],
+    "backdrop_at": [
+     196,
+     96
+    ]
+   }
+  }
+ },
+ "setting": {
+  "string_patch": [
+   {
+    "group": 7,
+    "key": 133,
+    "expect": "N/A",
+    "text": "Aggiorna con [%s]",
+    "space_from": {
+     "key": 118,
+     "alias_to": 117
+    }
+   }
+  ]
+ }
+}

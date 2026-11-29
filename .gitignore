@@ -11,6 +11,8 @@
 !/patches/
 !/docs/
 !/.github/
+# full build.sh --theme themes (bitmaps + layout.json), see docs/m30-rework.md
+!/themes/
 
 /tools/**/__pycache__/
 /tools/*.pyc
